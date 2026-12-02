@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "relay-arrow-button-demo",
+  "type": "registry:example",
+  "title": "Relay Arrow Button Demo",
+  "description": "Usage examples for Relay Arrow Button.",
+  "registryDependencies": [
+    "https://tween-ui.staticmania.com/r/relay-arrow-button.json"
+  ],
+  "files": [
+    {
+      "path": "examples/relay-arrow-button-demo.tsx",
+      "type": "registry:example",
+      "content": "import RelayArrowButton from '@/components/tweenui/relay-arrow-button';\n\nexport default function Page() {\n  return (\n    <RelayArrowButton onClick={() => console.log('clicked')}>Explore the roasts</RelayArrowButton>\n  );\n}"
+    }
+  ]
+}

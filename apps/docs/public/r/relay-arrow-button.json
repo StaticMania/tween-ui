@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "relay-arrow-button",
+  "type": "registry:ui",
+  "title": "Relay Arrow Button",
+  "description": "A two-part pill button: a soft label pill beside a dark arrow tile. On hover or focus the arrow slides out of the tile while its twin slides in from the left, and the button settles down a touch when pressed. Pure CSS — no GSAP dependency.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "cssVars": {
+    "theme": {}
+  },
+  "files": [
+    {
+      "path": "components/tweenui/relay-arrow-button.tsx",
+      "type": "registry:component",
+      "target": "components/tweenui/relay-arrow-button.tsx",
+      "content": "import type { ComponentPropsWithRef, ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\nexport interface RelayArrowButtonProps extends ComponentPropsWithRef<'button'> {\n  children: ReactNode;\n}\n\nconst Arrow = () => {\n  return (\n    <svg\n      viewBox=\"0 0 20 20\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth={1.8}\n      strokeLinecap=\"square\"\n      aria-hidden=\"true\"\n      className=\"size-3.5\"\n    >\n      <path d=\"M2 10h14.5M11 4l6 6-6 6\" />\n    </svg>\n  );\n};\n\nconst relay =\n  'absolute inset-0 grid place-items-center translate-x-0 transition-[translate] duration-[675ms] ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none';\n\nconst RelayArrowButton = ({\n  children,\n  className,\n  type = 'button',\n  ...props\n}: RelayArrowButtonProps) => {\n  return (\n    <button\n      type={type}\n      className={cn(\n        'group inline-flex h-13 scale-100 cursor-pointer items-stretch rounded-full text-[#35221a] transition-[scale] duration-250 ease-[cubic-bezier(0.55,0.085,0.68,0.53)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[CanvasText] active:scale-[0.98] active:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] disabled:pointer-events-none disabled:opacity-50',\n        className\n      )}\n      {...props}\n    >\n      <span className=\"flex items-center rounded-full bg-[#e3c1ad] px-6 text-[15px] leading-none font-medium whitespace-nowrap\">\n        {children}\n      </span>\n      <span className=\"relative w-15.5 flex-none overflow-hidden rounded-full bg-[#35221a] text-[#fcf3ed]\">\n        <span\n          className={cn(\n            relay,\n            'group-hover:translate-x-[calc(100%+12px)] group-focus-visible:translate-x-[calc(100%+12px)] motion-reduce:group-hover:translate-x-0 motion-reduce:group-focus-visible:translate-x-0'\n          )}\n        >\n          <Arrow />\n        </span>\n        <span\n          className={cn(\n            relay,\n            '-translate-x-[calc(100%+12px)] group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:hidden'\n          )}\n        >\n          <Arrow />\n        </span>\n      </span>\n    </button>\n  );\n};\n\nexport default RelayArrowButton;\n"
+    }
+  ],
+  "docs": "Docs, props and examples: https://tween-ui.staticmania.com/component/relay-arrow-button"
+}

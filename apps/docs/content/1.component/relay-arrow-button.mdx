@@ -1,0 +1,68 @@
+---
+title: Relay Arrow Button
+description: A label pill and an arrow tile that hands its arrow off to a twin on hover.
+icon: arrow-right-from-line
+---
+
+The button is split in two: a **soft label pill** and a **dark arrow tile**
+beside it. Hover or focus it and the arrow **slides out of the tile to the
+right while its twin slides in from the left**, on one slow in-out curve. Press
+it and the whole button settles down a touch. It is a real `<button>`, so
+`onClick`, `type`, `disabled`, and refs all work. Pure CSS.
+
+::component-preview{name="relay-arrow-button"}
+::
+
+## Installation
+
+::tabs
+:::tabs-item{label="CLI" icon="i-lucide-terminal"}
+
+::install-tabs{item="relay-arrow-button"}
+::
+
+:::
+:::tabs-item{label="Manual" icon="i-lucide-clipboard"}
+
+::component-source{name="relay-arrow-button"}
+::
+
+:::
+::
+
+## Usage
+
+::tabs
+:::tabs-item{label="React" icon="i-lucide-atom"}
+
+```tsx [app/page.tsx]
+import RelayArrowButton from '@/components/tweenui/relay-arrow-button';
+
+export default function Page() {
+  return (
+    <RelayArrowButton onClick={() => console.log('clicked')}>Explore the roasts</RelayArrowButton>
+  );
+}
+```
+
+:::
+::
+
+## Props
+
+Extends every native `<button>` attribute (`onClick`, `type`, `disabled`, `ref`, …).
+
+| Prop        | Type                              | Default    | Description                  |
+| ----------- | --------------------------------- | ---------- | ---------------------------- |
+| `children`  | `ReactNode`                       | —          | Label shown in the pill.     |
+| `type`      | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type.          |
+| `className` | `string`                          | —          | Merged with the base styles. |
+
+## Accessibility
+
+::note
+It renders a native `<button>`; the label supplies its accessible name and both
+arrows are hidden from assistive tech. Hover and keyboard focus trigger the
+same motion, and a focus ring follows the page's text colour. Under
+`prefers-reduced-motion: reduce` the arrow stays put.
+::

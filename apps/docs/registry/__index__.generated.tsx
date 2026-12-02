@@ -51,6 +51,7 @@ export const demos: Record<string, ComponentType> = {
   'ink-stroke-button:default': dynamic(() => import('./demos/ink-stroke-button')),
   'password-strength:default': dynamic(() => import('./demos/password-strength')),
   'morph-dropzone:default': dynamic(() => import('./demos/morph-dropzone')),
+  'relay-arrow-button:default': dynamic(() => import('./demos/relay-arrow-button')),
   'pricing-plan-switch:default': dynamic(() => import('./demos/pricing-plan-switch')),
   'process-card-reveal:default': dynamic(() => import('./demos/process-card-reveal')),
   'process-sticky-steps:default': dynamic(() => import('./demos/process-sticky-steps')),
