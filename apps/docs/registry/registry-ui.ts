@@ -1255,4 +1255,43 @@ export default function Example() {
 }`,
     },
   },
+  {
+    name: 'morph-dropzone',
+    type: 'component',
+    addedAt: '2026-12-02',
+    title: 'Morph Dropzone',
+    description:
+      'A file dropzone whose upload icon morphs into a file-plus while files hover and the dashed edge marches. Rows fold in one after another, progress eases to each new value, finished uploads draw a check, failures shake once and offer a retry. Supports drop, paste and browse.',
+    media: {},
+    dependencies: ['gsap', '@gsap/react', '@number-flow/react'],
+    registryDependencies: [],
+    cssVars: {},
+    files: [
+      {
+        path: 'registry/tweenui/morph-dropzone.tsx',
+        target: 'components/tweenui/morph-dropzone.tsx',
+        kind: 'react',
+      },
+    ],
+    variants: [
+      {
+        id: 'default',
+        label: 'Default',
+        reactSource: 'registry/tweenui/morph-dropzone.tsx',
+      },
+    ],
+    usage: {
+      react: `import MorphDropzone from '@/components/tweenui/morph-dropzone';
+
+export default function Example() {
+  return (
+    <MorphDropzone
+      accept="image/*,.pdf"
+      maxSize={10 * 1024 * 1024}
+      onUpload={(item, { onProgress, signal }) => uploadFile(item.file, { onProgress, signal })}
+    />
+  );
+}`,
+    },
+  },
 ];

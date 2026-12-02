@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morph-dropzone-demo",
+  "type": "registry:example",
+  "title": "Morph Dropzone Demo",
+  "description": "Usage examples for Morph Dropzone.",
+  "registryDependencies": [
+    "https://tween-ui.staticmania.com/r/morph-dropzone.json"
+  ],
+  "files": [
+    {
+      "path": "examples/morph-dropzone-demo.tsx",
+      "type": "registry:example",
+      "content": "import MorphDropzone from '@/components/tweenui/morph-dropzone';\n\nexport default function Page() {\n  return <MorphDropzone accept=\"image/*,.pdf\" maxSize={10 * 1024 * 1024} />;\n}"
+    },
+    {
+      "path": "examples/morph-dropzone-demo-2.tsx",
+      "type": "registry:example",
+      "content": "<MorphDropzone\n  onUpload={async (item, { onProgress, signal }) => {\n    await uploadFile(item.file, { onProgress, signal });\n  }}\n/>"
+    }
+  ]
+}

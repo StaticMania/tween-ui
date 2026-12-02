@@ -784,6 +784,34 @@
       ]
     },
     {
+      "name": "morph-dropzone",
+      "type": "registry:ui",
+      "title": "Morph Dropzone",
+      "description": "A file dropzone whose upload icon morphs into a file-plus while files hover and the dashed edge marches. Rows fold in one after another, progress eases to each new value, finished uploads draw a check, failures shake once and offer a retry. Supports drop, paste and browse.",
+      "files": [
+        {
+          "path": "components/tweenui/morph-dropzone.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morph-dropzone-demo",
+      "type": "registry:example",
+      "title": "Morph Dropzone Demo",
+      "description": "Usage examples for Morph Dropzone.",
+      "files": [
+        {
+          "path": "examples/morph-dropzone-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "examples/morph-dropzone-demo-2.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "pricing-plan-switch",
       "type": "registry:block",
       "title": "Pricing Plan Switch",
