@@ -1323,7 +1323,7 @@ export default function Example() {
       react: `import RelayArrowButton from '@/components/tweenui/relay-arrow-button';
 
 export default function Example() {
-  return <RelayArrowButton onClick={() => {}}>Explore the roasts</RelayArrowButton>;
+  return <RelayArrowButton onClick={() => {}}>Explore components</RelayArrowButton>;
 }`,
     },
   },

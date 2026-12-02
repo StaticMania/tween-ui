@@ -11,7 +11,7 @@
     {
       "path": "examples/relay-arrow-button-demo.tsx",
       "type": "registry:example",
-      "content": "import RelayArrowButton from '@/components/tweenui/relay-arrow-button';\n\nexport default function Page() {\n  return (\n    <RelayArrowButton onClick={() => console.log('clicked')}>Explore the roasts</RelayArrowButton>\n  );\n}"
+      "content": "import RelayArrowButton from '@/components/tweenui/relay-arrow-button';\n\nexport default function Page() {\n  return (\n    <RelayArrowButton onClick={() => console.log('clicked')}>Explore components</RelayArrowButton>\n  );\n}"
     }
   ]
 }
