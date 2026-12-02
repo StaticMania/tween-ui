@@ -1,0 +1,122 @@
+---
+title: Morph Dropzone
+description: A file dropzone whose upload icon morphs into a file-plus while you drag files over it, with rows that fold in, ease their progress and draw a check when done.
+icon: cloud-upload
+---
+
+A file dropzone that **changes shape when files arrive**. Drag files over it
+and the upload icon **morphs into a file-plus** while the dashed edge
+**marches** in the accent colour. Drop them and the icon morphs back as
+each file **folds into the list** below, one after another. Progress
+bars **ease to each new value**, finished uploads **draw a check**, and a
+failed upload **shakes once** and offers a retry. Files can be dropped, pasted
+or picked. Driven by GSAP.
+
+::component-preview{name="morph-dropzone" size="lg"}
+::
+
+## Installation
+
+::tabs
+:::tabs-item{label="CLI" icon="i-lucide-terminal"}
+
+::install-tabs{item="morph-dropzone"}
+::
+
+:::
+:::tabs-item{label="Manual" icon="i-lucide-clipboard"}
+
+::component-source{name="morph-dropzone"}
+::
+
+:::
+::
+
+## Usage
+
+::tabs
+:::tabs-item{label="React" icon="i-lucide-atom"}
+
+```tsx [app/page.tsx]
+import MorphDropzone from '@/components/tweenui/morph-dropzone';
+
+export default function Page() {
+  return <MorphDropzone accept="image/*,.pdf" maxSize={10 * 1024 * 1024} />;
+}
+```
+
+:::
+::
+
+Without `onUpload` every accepted file is marked as uploaded straight away.
+Pass `onUpload` to send files to your server. Report progress as a percent,
+resolve when it is done, and reject with an `Error` whose message becomes the
+row's reason. Removing a row aborts its `signal`.
+
+```tsx
+<MorphDropzone
+  onUpload={async (item, { onProgress, signal }) => {
+    await uploadFile(item.file, { onProgress, signal });
+  }}
+/>
+```
+
+## How it moves
+
+- **Morph.** While files hover, the upload icon morphs into a file-plus icon
+  in 500ms with GSAP's MorphSVG: the tray folds up into the page, the arrow
+  becomes the plus. The icon stays centred in its tile, which takes the
+  accent. It morphs back when the files leave or land.
+- **Edge.** The dashed border is an SVG rect fitted by a `ResizeObserver`.
+  Its dashes march by animating `stroke-dashoffset` while files hover.
+- **Rows.** New rows grow from zero height in 450ms, staggered 50ms apart up
+  to eight rows. Removed rows collapse in 350ms before they leave.
+- **Progress.** Each bar eases to its next value in 400ms.
+- **Done.** The bar fills to the end in 300ms, then folds away in 400ms.
+  As it folds, the badge pops in on a soft `back.out` ease, "Uploaded"
+  fades up in place of the percent, and the check draws through
+  `strokeDashoffset`.
+- **Error.** A failed row shakes sideways once in 400ms.
+
+## Props
+
+| Prop            | Type                                              | Default                             | Description                                         |
+| --------------- | ------------------------------------------------- | ----------------------------------- | --------------------------------------------------- |
+| `label`         | `string`                                          | `"Add files"`                       | Heading of the drop area.                           |
+| `dropLabel`     | `string`                                          | `"Release to upload"`               | Heading while files hover.                          |
+| `description`   | `string`                                          | `"Drag files here, paste them, or"` | Text before the browse button.                      |
+| `browseLabel`   | `string`                                          | `"browse"`                          | Label of the button that opens the file picker.     |
+| `note`          | `string`                                          | —                                   | Small hint, e.g. allowed types and size.            |
+| `accept`        | `string`                                          | —                                   | Same format as the input `accept` attribute.        |
+| `multiple`      | `boolean`                                         | `true`                              | Allow more than one file per pick.                  |
+| `maxFiles`      | `number`                                          | `6`                                 | Files over the limit are skipped and announced.     |
+| `maxSize`       | `number`                                          | —                                   | Bytes. Larger files show an error and never upload. |
+| `defaultItems`  | `DropzoneItem[]`                                  | `[]`                                | Rows to start with, e.g. files already stored.      |
+| `onUpload`      | `(item, { onProgress, signal }) => Promise<void>` | —                                   | Uploads one file.                                   |
+| `onItemsChange` | `(items: DropzoneItem[]) => void`                 | —                                   | Called whenever the list changes.                   |
+| `className`     | `string`                                          | —                                   | Extra classes for the root.                         |
+
+A `DropzoneItem` is `{ id, name, size, type?, status, progress?, error?, retryable?, file?, preview? }`
+with `status` set to `"uploading"`, `"done"` or `"error"`. `formatFileSize(bytes)`
+is exported too.
+
+The accent is `--dropzone-accent` with text on it in `--dropzone-on-accent`.
+Override them with a class, e.g. `[--dropzone-accent:#e11d48]`. Text, borders
+and tracks take `currentColor`.
+
+## Accessibility
+
+::note
+Under `prefers-reduced-motion: reduce` the morph, march, shake and row
+animations are skipped and progress changes instantly.
+::
+
+The drop area is a labelled group. Its browse control is a real button that
+stretches over the whole area, so a click anywhere opens the picker and
+keyboard users reach it with Tab. Paste works while focus is inside the
+component. Progress uses native `<progress>` elements labelled with the file
+name. A polite status region announces added, uploaded, failed and removed
+files. Each row's remove button is labelled with the file name and also
+responds to Delete and Backspace. After a removal, focus moves to the next
+row or back to the browse button. Image thumbnails use object URLs that are
+revoked on removal and unmount.
