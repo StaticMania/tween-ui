@@ -49,3 +49,4 @@ next-env.d.ts
 .dev.vars*
 !.dev.vars.example
 .reanimate/
+.build/

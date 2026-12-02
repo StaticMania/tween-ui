@@ -4,11 +4,12 @@ description: A label pill and an arrow tile that hands its arrow off to a twin o
 icon: arrow-right-from-line
 ---
 
-The button is split in two: a **soft label pill** and a **dark arrow tile**
-beside it. Hover or focus it and the arrow **slides out of the tile to the
-right while its twin slides in from the left**, on one slow in-out curve. Press
-it and the whole button settles down a touch. It is a real `<button>`, so
-`onClick`, `type`, `disabled`, and refs all work. Pure CSS.
+The button is split in two: a **lime label pill** and a **teal arrow tile**
+beside it. Hover or focus it and the **pill grows under the tile and wraps
+it**, the tile **tucks into the pill with a small springy overshoot**, and the
+arrow **slides out to the right while its twin slides in from the left**.
+Press it and the whole button settles down a touch. It is a real `<button>`,
+so `onClick`, `type`, `disabled`, and refs all work. Pure CSS.
 
 ::component-preview{name="relay-arrow-button"}
 ::
@@ -63,6 +64,7 @@ Extends every native `<button>` attribute (`onClick`, `type`, `disabled`, `ref`,
 ::note
 It renders a native `<button>`; the label supplies its accessible name and both
 arrows are hidden from assistive tech. Hover and keyboard focus trigger the
-same motion, and a focus ring follows the page's text colour. Under
-`prefers-reduced-motion: reduce` the arrow stays put.
+same motion, and a teal focus ring is included. Under
+`prefers-reduced-motion: reduce` the pill and tile change without motion and
+the arrow stays put.
 ::

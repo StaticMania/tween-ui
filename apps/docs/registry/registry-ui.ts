@@ -1300,7 +1300,7 @@ export default function Example() {
     addedAt: '2026-12-02',
     title: 'Relay Arrow Button',
     description:
-      'A two-part pill button: a soft label pill beside a dark arrow tile. On hover or focus the arrow slides out of the tile while its twin slides in from the left, and the button settles down a touch when pressed. Pure CSS — no GSAP dependency.',
+      'A two-part pill button: a lime label pill beside a teal arrow tile. On hover or focus the pill grows under the tile and wraps it, the tile tucks in with a small overshoot, and the arrow slides out while its twin slides in from the left. The button settles down a touch when pressed. Pure CSS — no GSAP dependency.',
     media: {},
     dependencies: [],
     registryDependencies: [],

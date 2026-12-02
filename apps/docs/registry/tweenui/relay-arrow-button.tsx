@@ -34,15 +34,19 @@ const RelayArrowButton = ({
     <button
       type={type}
       className={cn(
-        'group inline-flex h-13 scale-100 cursor-pointer items-stretch rounded-full text-[#35221a] transition-[scale] duration-250 ease-[cubic-bezier(0.55,0.085,0.68,0.53)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[CanvasText] active:scale-[0.98] active:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] disabled:pointer-events-none disabled:opacity-50',
+        'group relative isolate inline-flex h-13 scale-100 cursor-pointer items-stretch rounded-full text-[#045f64] transition-[scale] duration-250 ease-[cubic-bezier(0.55,0.085,0.68,0.53)] focus-visible:ring-2 focus-visible:ring-[#045f64] focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] active:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] disabled:pointer-events-none disabled:opacity-50 dark:ring-offset-[#12161F]',
         className
       )}
       {...props}
     >
-      <span className="flex items-center rounded-full bg-[#e3c1ad] px-6 text-[15px] leading-none font-medium whitespace-nowrap">
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 -z-10 w-[calc(100%-3.875rem)] rounded-full bg-[#c6f56f] transition-[width] duration-[325ms] ease-[cubic-bezier(0.86,0,0.07,1)] group-hover:w-full group-focus-visible:w-full motion-reduce:transition-none"
+      />
+      <span className="flex items-center px-6 text-[15px] leading-none font-medium whitespace-nowrap">
         {children}
       </span>
-      <span className="relative w-15.5 flex-none overflow-hidden rounded-full bg-[#35221a] text-[#fcf3ed]">
+      <span className="relative m-0 w-15.5 flex-none overflow-hidden rounded-full bg-[#045f64] text-[#c6f56f] transition-[margin] duration-[450ms] ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] group-hover:my-1 group-hover:mr-1 group-hover:-ml-1 group-focus-visible:my-1 group-focus-visible:mr-1 group-focus-visible:-ml-1 motion-reduce:transition-none">
         <span
           className={cn(
             relay,
