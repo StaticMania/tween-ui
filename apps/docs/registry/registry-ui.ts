@@ -1294,4 +1294,37 @@ export default function Example() {
 }`,
     },
   },
+  {
+    name: 'relay-arrow-button',
+    type: 'component',
+    addedAt: '2026-12-02',
+    title: 'Relay Arrow Button',
+    description:
+      'A two-part pill button: a lime label pill beside a teal arrow tile. On hover or focus the pill grows under the tile and wraps it, the tile tucks in with a small overshoot, and the arrow slides out while its twin slides in from the left. The button settles down a touch when pressed. Pure CSS — no GSAP dependency.',
+    media: {},
+    dependencies: [],
+    registryDependencies: [],
+    cssVars: {},
+    files: [
+      {
+        path: 'registry/tweenui/relay-arrow-button.tsx',
+        target: 'components/tweenui/relay-arrow-button.tsx',
+        kind: 'react',
+      },
+    ],
+    variants: [
+      {
+        id: 'default',
+        label: 'Preview',
+        reactSource: 'registry/tweenui/relay-arrow-button.tsx',
+      },
+    ],
+    usage: {
+      react: `import RelayArrowButton from '@/components/tweenui/relay-arrow-button';
+
+export default function Example() {
+  return <RelayArrowButton onClick={() => {}}>Explore components</RelayArrowButton>;
+}`,
+    },
+  },
 ];

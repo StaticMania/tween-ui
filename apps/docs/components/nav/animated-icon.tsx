@@ -126,6 +126,7 @@ const PLAY: Record<string, Play> = {
   'panel-right-open': nudge,
   'unfold-horizontal': nudge,
   'circle-arrow-right': nudge,
+  'arrow-right-from-line': nudge,
   'log-in': nudge,
   'share-2': nudge,
   navigation: nudge,
